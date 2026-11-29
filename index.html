@@ -62,7 +62,9 @@
 
   <div class="opening-screen" id="openingScreen">
 
-    <img class="opening-image" src="images/abcd.jpeg" alt="" aria-hidden="true" />
+    <video class="opening-video" autoplay muted loop playsinline aria-hidden="true">
+      <source src="images/opening.mp4" type="video/mp4" />
+    </video>
 
     <div class="opening-inner">
 
@@ -84,9 +86,6 @@
   <audio id="bg-music" autoplay loop>
     <source src="nasheed.mp3" type="audio/mpeg" />
   </audio>
-  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music">
-    Play music
-  </button>
 
 
   <!-- ============================= -->
@@ -858,41 +857,29 @@ We warmly invite you and your family to bless our Baby Boy on his special day.
     const music =
       document.getElementById("bg-music");
 
-    const musicToggle =
-      document.getElementById("musicToggle");
 
-    music.addEventListener("play", () => {
-      musicToggle.textContent = "Pause music";
-      musicToggle.setAttribute("aria-label", "Pause background music");
+    window.addEventListener("load", () => {
+
+      music.play().catch(() => {});
+
     });
 
-    music.addEventListener("pause", () => {
-      musicToggle.textContent = "Play music";
-      musicToggle.setAttribute("aria-label", "Play background music");
-    });
 
-    music.addEventListener("error", () => {
-      musicToggle.textContent = "Music unavailable";
-      musicToggle.disabled = true;
-    });
+    /* Mobile autoplay fix */
 
-    musicToggle.addEventListener("click", () => {
-      if (music.paused) {
-        music.play().catch(() => {
-          musicToggle.textContent = "Unable to play music";
-          musicToggle.disabled = true;
-        });
-      } else {
-        music.pause();
-      }
-    });
+    document.addEventListener(
+      "touchstart",
+      () => {
 
-    music.play().catch((error) => {
-      if (error.name !== "NotAllowedError") {
-        musicToggle.textContent = "Unable to play music";
-        musicToggle.disabled = true;
-      }
-    });
+        music.play().catch(() => {});
+
+      },
+      { once: true }
+    );
+
+
+
+    
 
   </script>
 
