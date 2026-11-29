@@ -854,28 +854,39 @@ We warmly invite you and your family to bless our Baby Boy on his special day.
        BACKGROUND MUSIC
     ========================= */
 
-    const music =
-      document.getElementById("bg-music");
+    const music = document.getElementById("bg-music");
 
+    // Try to start the music as soon as the page is ready.
+    // Browsers may block audible autoplay until the visitor interacts.
+    music.loop = true;
+    music.preload = "auto";
 
-    window.addEventListener("load", () => {
+    async function startBackgroundMusic() {
+      try {
+        await music.play();
+        console.log("Background music is playing.");
+        return true;
+      } catch (error) {
+        console.log("Autoplay was blocked; waiting for visitor interaction.", error);
+        return false;
+      }
+    }
 
-      music.play().catch(() => {});
+    // Attempt immediately and again when the page finishes loading.
+    startBackgroundMusic();
+    window.addEventListener("load", startBackgroundMusic, { once: true });
 
+    // A real user gesture allows browsers to start audible playback.
+    ["pointerdown", "touchstart", "keydown"].forEach((eventName) => {
+      document.addEventListener(eventName, () => {
+        if (music.paused) startBackgroundMusic();
+      }, { once: true, passive: true });
     });
 
-
-    /* Mobile autoplay fix */
-
-    document.addEventListener(
-      "touchstart",
-      () => {
-
-        music.play().catch(() => {});
-
-      },
-      { once: true }
-    );
+    // Retry if the visitor returns to the tab and playback is still paused.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && music.paused) startBackgroundMusic();
+    });
 
 
 
