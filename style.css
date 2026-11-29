@@ -769,7 +769,7 @@ section {
   overflow: hidden;
 }
 
-.opening-image {
+.opening-video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -836,27 +836,6 @@ section {
 .opening-subtext {
 
   color: #adadad;
-}
-
-.music-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 10000;
-  padding: 10px 16px;
-  border: 1px solid var(--gold);
-  border-radius: 999px;
-  background: var(--surface-solid);
-  color: var(--gold-deep);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-}
-
-.music-toggle:focus-visible {
-  outline: 2px solid var(--gold-deep);
-  outline-offset: 3px;
 }
 
 /* Fade animation */
