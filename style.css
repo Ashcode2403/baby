@@ -972,3 +972,135 @@ section {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+/* =================================
+   OPENING SCREEN - FIXED
+================================= */
+
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  z-index: 9999;
+  isolation: isolate;
+}
+
+/* Background video */
+.opening-video,
+.opening-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* Dark overlay */
+.opening-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Opening content fills the entire screen */
+.opening-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+/* Bismillah - vertically centered */
+.opening-bismillah {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  font-family: 'Brittany', cursive;
+  font-size: clamp(38px, 7vw, 78px);
+  line-height: 1.4;
+  color: #fef7e5;
+  text-align: center;
+  margin: 0;
+}
+
+/* Ceremony text - top center of video */
+.opening-subtext {
+  position: absolute;
+  top: clamp(35px, 8vh, 75px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  margin: 0;
+  padding: 0 10px;
+
+  color: #f5e9cc;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(12px, 1.5vw, 17px);
+  font-weight: 500;
+  letter-spacing: clamp(2px, 0.5vw, 5px);
+  line-height: 1.7;
+  text-align: center;
+  text-transform: uppercase;
+
+  opacity: 0;
+  animation: fadeInText 1s ease forwards;
+  animation-delay: 2.8s;
+}
+
+/* Subtext animation */
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .opening-subtext {
+    top: 7%;
+    width: 92%;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    line-height: 1.8;
+  }
+
+  .opening-bismillah {
+    font-size: clamp(16px, 10vw, 26px);
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .opening-subtext {
+    top: 55%;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
